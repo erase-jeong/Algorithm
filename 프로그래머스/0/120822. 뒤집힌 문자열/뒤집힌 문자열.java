@@ -1,11 +1,10 @@
 class Solution {
     public String solution(String my_string) {
-        String answer = "";
-        int n=my_string.length();
+        StringBuilder answer=new StringBuilder();
         
-        for(int i=0;i<n;i++){
-            answer+=my_string.charAt(n-1-i);
+        for(int i=my_string.length()-1;i>=0;i--){
+            answer.append(my_string.charAt(i));
         }
-        return answer;
+        return answer.toString();
     }
 }
