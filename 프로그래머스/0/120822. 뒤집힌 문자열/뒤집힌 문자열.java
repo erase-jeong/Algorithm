@@ -1,12 +1,11 @@
 class Solution {
     public String solution(String my_string) {
-        String answer="";
+        String answer = "";
+        int n=my_string.length();
         
-        char[] arr=my_string.toCharArray();
-        for(int i=0;i<arr.length;i++){
-            answer+=arr[arr.length-i-1];
+        for(int i=0;i<n;i++){
+            answer+=my_string.charAt(n-1-i);
         }
-        
         return answer;
     }
 }
