@@ -1,13 +1,11 @@
 class Solution {
     public long solution(int price, int money, int count) {
-        
-        long need=0;
+        long total=0;
         for(int i=1;i<=count;i++){
-            need+=price*i;
+            total+=price*i;
         }
         
-        if(need>money) return need-money;
+        if(total-money>0) return total-money;
         else return 0;
-        
     }
 }
