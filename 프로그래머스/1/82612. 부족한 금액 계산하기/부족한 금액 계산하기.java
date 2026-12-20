@@ -5,7 +5,6 @@ class Solution {
             total+=price*i;
         }
         
-        if(total-money>0) return total-money;
-        else return 0;
+        return Math.max(total-money,0);
     }
 }
