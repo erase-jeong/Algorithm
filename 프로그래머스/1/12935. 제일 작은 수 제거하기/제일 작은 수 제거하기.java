@@ -9,7 +9,7 @@ class Solution {
         //1.최솟값 찾기
         int min=arr[0];
         for(int a :arr){
-            if(a<min) min=a;
+            min=Math.min(min,a);
         }
         
         //2.최솟값을 제외하고 정답 배열에 담기
