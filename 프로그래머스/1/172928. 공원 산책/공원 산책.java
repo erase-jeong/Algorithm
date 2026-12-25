@@ -1,57 +1,68 @@
-import java.util.*;
+class Solution {
+    public int[] solution(String[] park, String[] routes) {
 
-class Solution{
-    //N, S, W, E 순서대로 이동 방향 정의
-    static int[] dr={-1,1,0,0};
-    static int[] dc={0,0,-1,1};
-    
-    public int[] solution(String[] park, String[] routes){
-        int h=park.length;
-        int w=park[0].length();
-        
-        int r=0;
-        int c=0;
-        
-        //1.시작위치 (S)찾기
-        for(int i=0;i<h;i++){
-            if(park[i].contains("S")){
-                r=i;
-                c=park[i].indexOf("S");
-                break;
+        char[][] map = new char[park.length][park[0].length()];
+        int[] start = new int[2];
+
+        // 1. 공원 지도 생성 및 시작 위치 탐색
+        for(int i = 0; i < park.length; i++){
+            String line = park[i];
+
+            for(int j = 0; j < line.length(); j++){
+                map[i][j] = line.charAt(j);
+
+                if(map[i][j] == 'S'){
+                    start[0] = i;
+                    start[1] = j;
+                }
             }
         }
-        
-        //2. 명령(routes) 처리
-        for(String route:routes){
-            String[] split=route.split(" ");
-            String dir=split[0];
-            int dist=Integer.parseInt(split[1]);
-            
-            //방향 문자열을 인덱스(0,1,2,3)로 변환
-            int dIdx="NSWE".indexOf(dir);
-            
-            int curR=r;
-            int curC=c;
-            boolean isPossible=true;
-            
-            //3.한 칸씩 가보며 검증
-            for(int j=0;j<dist;j++){
-                curR+=dr[dIdx];
-                curC+=dc[dIdx];
-                
-                //범위 밖으로 나가거나 장애물(X)를 만나는지 체크
-                if(curR<0 || curR>=h || curC<0 || curC>=w || park[curR].charAt(curC)=='X'){
-                    isPossible=false;
+
+        // 2. 이동 명령어를 하나씩 처리
+        for(int i = 0; i < routes.length; i++){
+            String[] dirs = routes[i].split(" ");
+
+            int nr = start[0]; // 임시 행
+            int nc = start[1]; // 임시 열
+            int distance = Integer.parseInt(dirs[1]);
+
+            boolean canMove = true;
+
+            // 3. 이동 거리만큼 한 칸씩 이동
+            for(int j = 0; j < distance; j++){
+
+                if(dirs[0].equals("N")){
+                    nr--;
+                }else if(dirs[0].equals("S")){
+                    nr++;
+                }else if(dirs[0].equals("W")){
+                    nc--;
+                }else if(dirs[0].equals("E")){
+                    nc++;
+                }
+
+                // 4. 공원 범위를 벗어나는지 검사
+                if(nr < 0 || nr >= map.length ||
+                   nc < 0 || nc >= map[0].length){
+                    canMove = false;
+                    break;
+                }
+
+                // 5. 장애물 검사
+                if(map[nr][nc] == 'X'){
+                    canMove = false;
                     break;
                 }
             }
-            
-            //4.모든 이동이 가능했을 때만 실제 위치 갱신
-            if(isPossible){
-                r=curR;
-                c=curC;
+
+            // 6. 모든 이동에 성공했다면 실제 위치 갱신
+            if(canMove){
+                start[0] = nr;
+                start[1] = nc;
             }
         }
-        return new int[]{r,c};
+
+        // 7. 최종 위치 반환
+        return start;
     }
 }
