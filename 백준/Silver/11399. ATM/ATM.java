@@ -1,26 +1,28 @@
 import java.util.*;
+import java.io.*;
 
 public class Main {
-    public static void main(String args[]){
-        Scanner sc=new Scanner(System.in);
-        int n=sc.nextInt();
-        int[] arr=new int[n];
+    public static void main(String[] args) throws Exception{
+        BufferedReader br=new BufferedReader(new InputStreamReader(System.in));
+        int n=Integer.parseInt(br.readLine());
+        StringTokenizer st=new StringTokenizer(br.readLine());
+
+        int[] time=new int[n];
+        int totalTime=0;
         int[] S=new int[n];
-        int answer=0;
-
         for(int i=0;i<n;i++){
-            arr[i]=sc.nextInt();
+            time[i]=Integer.parseInt(st.nextToken());
         }
+        Arrays.sort(time);
 
-        Arrays.sort(arr);
+        S[0]=time[0];
+        totalTime+=time[0];
 
-        S[0]=arr[0];
-        answer=S[0];
         for(int i=1;i<n;i++){
-            S[i]=S[i-1]+arr[i];
-            answer+=S[i];
+            S[i]=S[i-1]+time[i];
+            totalTime+=S[i];
         }
 
-        System.out.println(answer);
+        System.out.println(totalTime);
     }
 }
